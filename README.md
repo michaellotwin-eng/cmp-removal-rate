@@ -2,7 +2,7 @@
 
 After polishing a wafer, can the tool trace predict the average material removal rate before thickness metrology becomes available? This study follows 1,981 wafer-stage runs from the PHM Society's 2016 chemical-mechanical planarization challenge. It reconstructs the active portions of each trace, evaluates removal-rate estimates on later wafers, and investigates a held-out prediction error by comparing its signals with those of similar runs.
 
-Read the [white paper](CMP-White-Paper.pdf), open the [analysis notebook](reproduce.ipynb), or inspect the [data dictionary](dictionary.md).
+Read the formal paper in [Word](CMP-White-Paper.docx) or [PDF](CMP-White-Paper.pdf), open the [analysis notebook](reproduce.ipynb), or inspect the [data dictionary](dictionary.md).
 
 The selected model takes the median removal rate of the nine most similar same-stage training runs using pressure, rotation, flow and active duration. Across 303 later wafer-stage runs, mean absolute error falls from **33.43** for the stage-median benchmark to **19.28**. One wafer with a measured rate of 4,326.15 accounts for 71.5% of total absolute test error. A second label (158.77) also exceeds the training 99th percentile. Among the other 301 test runs, mean absolute error is **5.50**, compared with **19.26** for the benchmark. Both labels are included in the primary comparison. [Model scores](results/model-scores.csv) · [Held-out subgroups](results/heldout-subgroups.csv)
 
@@ -10,7 +10,7 @@ The selected model takes the median removal rate of the nine most similar same-s
 
 Each removal-rate label describes one wafer and one polishing stage. A given wafer-stage can pass through several chambers and its readings can span files. The 185 trace files contain 672,744 timestamped rows from 1,699 wafers. Every one of the 1,981 measured removal rates has a matching trace. Grouping by wafer-stage across files preserves those relationships. [Join audit](results/join-audit.csv)
 
-The organizers scaled the sensor fields for confidentiality. We retain the released scales and interpret pressure, rotation, slurry flow and usage counters as process signals. The study measures how those signals predict the reported rate. Actual contact pressure, substrate identity and cause of tool wear would require separate evidence. [Official challenge bulletin](https://phmsociety.org/wp-content/uploads/2016/05/PHM16DataChallengeCFP.pdf)
+The organizers scaled the sensor fields for confidentiality. The analysis retains the released scales and interprets pressure, rotation, slurry flow and usage counters as process signals. The study measures how those signals predict the reported rate. Actual contact pressure, substrate identity and cause of tool wear would require separate evidence. [Official challenge bulletin](https://phmsociety.org/wp-content/uploads/2016/05/PHM16DataChallengeCFP.pdf)
 
 ## Reproduce
 
@@ -23,6 +23,8 @@ python analysis.py
 python model.py
 python paper.py
 ```
+
+The editable manuscript is CMP-White-Paper.docx. The last command regenerates the standalone plots from the results and typesets the PDF from the saved Word document. If analysis inputs change, update the manuscript text, tables, and embedded figures before rebuilding the publication PDF.
 
 For a local integrity check, run `python fetch_data.py --verify-only`. To use the notebook interactively, open `reproduce.ipynb` in a Jupyter environment with the same dependencies. Its default mode reads the supplied results. Set `REBUILD = True` in its setup cell to regenerate them. A fresh download writes to `raw/`; all derived CSVs are regenerated in `results/`.
 
