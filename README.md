@@ -1,12 +1,12 @@
 # Predicting wafer removal rate from CMP tool signals
 
-After polishing a wafer, can the tool trace predict the average material removal rate before thickness metrology becomes available? This study follows 1,981 wafer-stage runs from the PHM Society's 2016 chemical-mechanical planarization challenge. It reconstructs the active portions of each trace, evaluates removal-rate estimates on later wafers, and investigates a held-out prediction error by comparing its signals with those of similar runs.
+Tool traces recorded during polishing were evaluated as estimates of average material removal rate before thickness metrology becomes available. This study follows 1,981 wafer-stage runs from the PHM Society's 2016 chemical-mechanical planarization challenge. It reconstructs the active portions of each trace, evaluates removal-rate estimates on later wafers, and investigates a held-out prediction error by comparing its signals with those of similar runs.
 
 Read the formal paper in [Word](CMP-White-Paper.docx) or [PDF](CMP-White-Paper.pdf), open the [analysis notebook](reproduce.ipynb), or inspect the [data dictionary](dictionary.md).
 
 The selected model takes the median removal rate of the nine most similar same-stage training runs using pressure, rotation, flow and active duration. Across 303 later wafer-stage runs, mean absolute error falls from **33.43** for the stage-median benchmark to **19.28**. One wafer with a measured rate of 4,326.15 accounts for 71.5% of total absolute test error. A second label (158.77) also exceeds the training 99th percentile. Among the other 301 test runs, mean absolute error is **5.50**, compared with **19.26** for the benchmark. Both labels are included in the primary comparison. [Model scores](results/model-scores.csv) · [Held-out subgroups](results/heldout-subgroups.csv)
 
-## What counts as one measurement?
+## Definition of a measurement
 
 Each removal-rate label describes one wafer and one polishing stage. A given wafer-stage can pass through several chambers and its readings can span files. The 185 trace files contain 672,744 timestamped rows from 1,699 wafers. Every one of the 1,981 measured removal rates has a matching trace. Grouping by wafer-stage across files preserves those relationships. [Join audit](results/join-audit.csv)
 
@@ -30,13 +30,13 @@ For a local integrity check, run `python fetch_data.py --verify-only`. To use th
 
 ## Study outputs
 
-| Question | Artifact |
+| Analysis component | Artifact |
 |---|---|
-| Which inputs and observations were verified? | [Pinned source manifest](source-manifest.csv), [file fingerprints and row counts](results/file-inventory.csv), [audit summary](results/audit.json) |
-| How were the runs reconstructed? | [One row per wafer-stage](results/wafer-stage-features.csv), [field definitions](dictionary.md), and representative trace CSVs for [stage A](results/example-A.csv) and [stage B](results/example-B.csv) |
-| Which wafers were held out? | [Wafer-grouped split manifest](results/split-manifest.csv) |
-| What is the simplest useful prediction? | [Stage-median errors](results/baseline-metrics.csv) and [predictions](results/baseline-predictions.csv) |
-| How well do the process models perform and where do they miss? | [Technical white paper](CMP-White-Paper.pdf) and [model and case outputs](results/) |
+| Input verification | [Pinned source manifest](source-manifest.csv), [file fingerprints and row counts](results/file-inventory.csv), [audit summary](results/audit.json) |
+| Run reconstruction | [One row per wafer-stage](results/wafer-stage-features.csv), [field definitions](dictionary.md), and representative trace CSVs for [stage A](results/example-A.csv) and [stage B](results/example-B.csv) |
+| Evaluation partitions | [Wafer-grouped split manifest](results/split-manifest.csv) |
+| Stage-specific benchmark | [Stage-median errors](results/baseline-metrics.csv) and [predictions](results/baseline-predictions.csv) |
+| Model performance and error analysis | [Technical white paper](CMP-White-Paper.pdf) and [model and case outputs](results/) |
 
 Chronological partitions contain 1,376 training, 278 validation and 303 test wafer-stage runs. Twelve wafers (24 runs) cross the time cutoffs and are excluded from scoring. The stage-median benchmark predicts 76.782 for stage A and 77.916 for stage B. Its test mean absolute error is 33.428 published rate units across 303 runs; the median absolute error is 7.004. The difference is a reason to examine high-error runs individually. [Benchmark details](results/baseline-metrics.csv)
 
