@@ -43,3 +43,7 @@ Chronological partitions contain 1,376 training, 278 validation and 303 test waf
 ## Data provenance
 
 The PHM Society released sensor and metrology data for the 2016 competition. This project uses its labeled training files for a retrospective, chronological evaluation. Its test partition comes from this labeled population and therefore differs from the challenge's official test set. Input data are fetched from an immutable revision of a public mirror. [PHM Society challenge description](https://phmsociety.org/conference/annual-conference-of-the-phm-society/annual-conference-of-the-prognostics-and-health-management-society-2016/phm-data-challenge-4/) · [Pinned data mirror](https://github.com/akangel0307/PHM-Data-Challenge/tree/00d443e3f57379e3ad3d12c15a0738282b8210e5/data/2016%20PHM%20Data%20Challenge)
+
+## License
+
+The original analysis software and accompanying documentation are available under the [MIT License](LICENSE). The PHM Society challenge data and third-party materials retain their respective source terms.
