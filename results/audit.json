@@ -1,0 +1,85 @@
+{
+  "rows": 672744,
+  "dedup_rows": 670925,
+  "duplicate_rows": 1819,
+  "within_stream_conflicting_rows": 802,
+  "same_key_timestamp_excess": 402,
+  "null_cells": 0,
+  "stage_counts": {
+    "A": 1166,
+    "B": 815
+  },
+  "raw_stage_keys": 1981,
+  "labels": 1981,
+  "matched": 1981,
+  "join": {
+    "both": 1981,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "wafers": 1699,
+  "across_files": 25,
+  "splits": {
+    "train": 1185,
+    "test": 255,
+    "validation": 247,
+    "purged": 12
+  },
+  "usage_splits": {
+    "train": 1376,
+    "test": 303,
+    "validation": 278,
+    "purged": 24
+  },
+  "typical_interval": 1.0,
+  "thresholds": {
+    "SLURRY_FLOW_LINE_A": 2.22222222222,
+    "SLURRY_FLOW_LINE_B": 0.909090909091,
+    "SLURRY_FLOW_LINE_C": 0.0
+  },
+  "idle_training_samples": 113912,
+  "zero_active": 203,
+  "active_fraction_quartiles": {
+    "0.25": 0.41287210468671115,
+    "0.5": 0.7775593072612509,
+    "0.75": 0.8087645592968553
+  },
+  "strict_median_fraction": 0.6707317073170732,
+  "train_medians": {
+    "A": 76.78200000000001,
+    "B": 77.91592499999999
+  },
+  "cuts": [
+    485556115.333,
+    486261675.667
+  ],
+  "file_start_reversals": 0,
+  "file_range_overlaps": 0,
+  "within_stream_backwards": 1,
+  "largest_labels": [
+    {
+      "WAFER_ID": 2058207580,
+      "STAGE": "A",
+      "AVG_REMOVAL_RATE": 4326.15405,
+      "split": "test"
+    },
+    {
+      "WAFER_ID": 1834206730,
+      "STAGE": "A",
+      "AVG_REMOVAL_RATE": 4202.11245,
+      "split": "train"
+    },
+    {
+      "WAFER_ID": 1834206944,
+      "STAGE": "A",
+      "AVG_REMOVAL_RATE": 4182.41655,
+      "split": "train"
+    },
+    {
+      "WAFER_ID": 1834206972,
+      "STAGE": "A",
+      "AVG_REMOVAL_RATE": 4129.494,
+      "split": "train"
+    }
+  ]
+}

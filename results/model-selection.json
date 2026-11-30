@@ -1,0 +1,65 @@
+{
+  "selected": "local_flow_time_9",
+  "selection": "minimum chronological validation MAE, ties alphabetical",
+  "predictors": {
+    "context": [
+      "stage_b",
+      "path_123",
+      "no_active"
+    ],
+    "process": [
+      "stage_b",
+      "path_123",
+      "no_active",
+      "active_mean_main_outer_air_bag_pressure",
+      "active_mean_center_air_bag_pressure",
+      "active_mean_wafer_rotation",
+      "active_mean_stage_rotation",
+      "active_mean_pressure_times_rotation"
+    ],
+    "flow_time": [
+      "stage_b",
+      "path_123",
+      "no_active",
+      "active_mean_main_outer_air_bag_pressure",
+      "active_mean_center_air_bag_pressure",
+      "active_mean_wafer_rotation",
+      "active_mean_stage_rotation",
+      "active_mean_pressure_times_rotation",
+      "active_time",
+      "active_fraction",
+      "active_mean_slurry_flow_line_a",
+      "active_mean_slurry_flow_line_b",
+      "active_mean_slurry_flow_line_c"
+    ],
+    "full": [
+      "stage_b",
+      "path_123",
+      "no_active",
+      "active_mean_main_outer_air_bag_pressure",
+      "active_mean_center_air_bag_pressure",
+      "active_mean_wafer_rotation",
+      "active_mean_stage_rotation",
+      "active_mean_pressure_times_rotation",
+      "active_time",
+      "active_fraction",
+      "active_mean_slurry_flow_line_a",
+      "active_mean_slurry_flow_line_b",
+      "active_mean_slurry_flow_line_c",
+      "active_mean_usage_of_dresser",
+      "active_mean_usage_of_backing_film",
+      "active_mean_usage_of_polishing_table"
+    ]
+  },
+  "knn_k": [
+    9,
+    25,
+    51
+  ],
+  "training_p99": 158.15823749999998,
+  "usage_tertiles": [
+    272.0374845662397,
+    572.5925925930009
+  ],
+  "validation_mae": 5.786154496402878
+}
