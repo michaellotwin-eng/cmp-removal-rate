@@ -110,6 +110,41 @@ for field in ("STAGE","chamber_sequence","usage_band","period","label_band","act
                                   baseline_mae=bench.loc[z.index,"error"].abs().mean()))
 pd.DataFrame(group_results).to_csv(OUT/"heldout-subgroups.csv",index=False)
 
+def paired_check(candidate, reference, features):
+    """Resample entire wafers while weighting each scored stage equally in the MAE."""
+    keys = ["WAFER_ID", "STAGE", "split"]
+    paired = candidate.loc[candidate.split.eq("test"), keys + ["error"]].merge(
+        reference[keys + ["error"]], on=keys, validate="one_to_one",
+        how="left", suffixes=("_model", "_baseline")
+    ).merge(features[keys + ["active_time"]], on=keys, how="left", validate="one_to_one")
+    if paired.isna().any().any():
+        raise ValueError("Unmatched predictions or missing test coverage")
+    paired["gain"] = paired.error_baseline.abs() - paired.error_model.abs()
+    paired["status"] = np.where(paired.active_time.gt(0), "active detected", "review trace")
+    paired.to_csv(OUT / "paired-errors.csv", index=False, float_format="%.8f")
+    by_wafer = paired.groupby("WAFER_ID").gain.agg(["sum", "size"])
+    if len(by_wafer) < 2:
+        raise ValueError("Wafer sensitivity requires multiple test wafers")
+    total = paired.gain.sum()
+    omitted = (total - by_wafer["sum"]) / (len(paired) - by_wafer["size"])
+    rng = np.random.default_rng(2016)
+    sums = by_wafer["sum"].to_numpy()
+    sizes = by_wafer["size"].to_numpy()
+    samples = rng.integers(len(sums), size=(10000, len(sums)))
+    gains = sums[samples].sum(axis=1) / sizes[samples].sum(axis=1)
+    low, high = np.quantile(gains, [.025, .975])
+    report = {
+        "runs": len(paired), "wafers": len(by_wafer),
+        "model_wins": int((paired.gain > 0).sum()), "ties": int((paired.gain == 0).sum()),
+        "mae_gain": paired.gain.mean(), "omit_one_wafer_min_gain": omitted.min(),
+        "omit_one_wafer_max_gain": omitted.max(), "bootstrap_p025": low,
+        "bootstrap_p975": high, "draws": len(gains), "seed": 2016,
+    }
+    pd.DataFrame([report]).to_csv(OUT / "paired-sensitivity.csv", index=False, float_format="%.6f")
+
+
+paired_check(win, bench, df)
+
 # Percentile-selected case avoids letting one extreme label determine the investigation.
 held=df.loc[test & df.active_time.gt(0)].copy()
 threshold=held.abs_error.quantile(.95)

@@ -48,3 +48,9 @@ Each sensor row records the machine state at one time during a wafer's processin
 | `mae`, `median_abs_error`, `rmse` | Mean absolute error, median absolute error, and root mean squared error. Their units match the removal-rate label. |
 
 The active-state rule is an interpretation of logged signals. Zero detected active time is retained as a data-quality condition. Component-usage counters do not identify an individual maintenance event or prove a wear mechanism.
+
+## Paired test errors
+
+Each row in [paired-errors.csv](results/paired-errors.csv) matches the selected model to its stage benchmark by wafer, stage and test split. Gain equals absolute benchmark error minus absolute model error. Positive gain favors the model. The review flag uses only active duration. The observed errors require the released rate label.
+
+In [paired-sensitivity.csv](results/paired-sensitivity.csv), omission removes every test stage of one wafer. Bootstrap draws sample the original number of wafer IDs with replacement. Each sampled wafer contributes all its stages, including repeated draws. Total gain divided by the sampled stage count preserves the weighting of the published MAE. The seed is fixed. The resampling assumes exchangeable wafers within the test period and does not simulate temporal drift or refit models.

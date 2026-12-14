@@ -1,0 +1,2 @@
+runs,wafers,model_wins,ties,mae_gain,omit_one_wafer_min_gain,omit_one_wafer_max_gain,bootstrap_p025,bootstrap_p975,draws,seed
+303,255,190,0,14.152728,13.954089,14.412668,10.963713,17.579762,10000,2016

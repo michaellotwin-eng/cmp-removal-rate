@@ -6,6 +6,12 @@ Read the formal paper in [Word](CMP-White-Paper.docx) or [PDF](CMP-White-Paper.p
 
 The selected model takes the median removal rate of the nine most similar same-stage training runs using pressure, rotation, flow and active duration. Across 303 later wafer-stage runs, mean absolute error falls from **33.43** for the stage-median benchmark to **19.28**. One wafer with a measured rate of 4,326.15 accounts for 71.5% of total absolute test error. A second label (158.77) also exceeds the training 99th percentile. Among the other 301 test runs, mean absolute error is **5.50**, compared with **19.26** for the benchmark. Both labels are included in the primary comparison. [Model scores](results/model-scores.csv) · [Held-out subgroups](results/heldout-subgroups.csv)
 
+## Does one wafer drive the improvement?
+
+The extreme label dominates total error, yet the **advantage over the benchmark persists**. The selected model was closer on 190 of 303 test runs. Its mean absolute error advantage was 14.15 rate units. Removing each of the 255 test wafers in turn, including all its stages, gave gains from 13.95 to 14.41. In 10,000 paired bootstrap draws of whole test wafers, the middle 95% of gains spanned 10.96 to 17.58 units. These checks hold the fitted models fixed and describe sensitivity to the observed wafer mix. A process shift on a new tool could change the result. [Wafer sensitivity](results/paired-sensitivity.csv) · [Paired errors](results/paired-errors.csv)
+
+The trace itself can flag runs for review before the label arrives. The active-state rule found no usable polishing time on 35 of 303 test runs. The remaining 268 had an MAE of 5.77 versus 12.52 for the benchmark. Keep all runs in the primary score, and check the sensor coverage and recipe for flagged runs before relying on their estimates. The high-label subgroup above requires metrology and can only be identified retrospectively.
+
 ## Definition of a measurement
 
 Each removal-rate label describes one wafer and one polishing stage. A given wafer-stage can pass through several chambers and its readings can span files. The 185 trace files contain 672,744 timestamped rows from 1,699 wafers. Every one of the 1,981 measured removal rates has a matching trace. Grouping by wafer-stage across files preserves those relationships. [Join audit](results/join-audit.csv)
