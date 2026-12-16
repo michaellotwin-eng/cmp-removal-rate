@@ -57,3 +57,5 @@ The PHM Society released sensor and metrology data for the 2016 competition. Thi
 ## License
 
 The original analysis software and accompanying documentation are available under the [MIT License](LICENSE). The PHM Society challenge data and third-party materials retain their respective source terms.
+
+<!-- Summary of CMP removal-rate prediction and held-out evaluation. -->
