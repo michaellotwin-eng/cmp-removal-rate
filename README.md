@@ -6,7 +6,7 @@ Read the formal paper in [Word](CMP-White-Paper.docx) or [PDF](CMP-White-Paper.p
 
 The selected model takes the median removal rate of the nine most similar same-stage training runs using pressure, rotation, flow and active duration. Across 303 later wafer-stage runs, mean absolute error falls from **33.43** for the stage-median benchmark to **19.28**. One wafer with a measured rate of 4,326.15 accounts for 71.5% of total absolute test error. A second label (158.77) also exceeds the training 99th percentile. Among the other 301 test runs, mean absolute error is **5.50**, compared with **19.26** for the benchmark. Both labels are included in the primary comparison. [Model scores](results/model-scores.csv) · [Held-out subgroups](results/heldout-subgroups.csv)
 
-## Does one wafer drive the improvement?
+## Sensitivity to a single extreme observation
 
 The extreme label dominates total error, yet the **advantage over the benchmark persists**. The selected model was closer on 190 of 303 test runs. Its mean absolute error advantage was 14.15 rate units. Removing each of the 255 test wafers in turn, including all its stages, gave gains from 13.95 to 14.41. In 10,000 paired bootstrap draws of whole test wafers, the middle 95% of gains spanned 10.96 to 17.58 units. These checks hold the fitted models fixed and describe sensitivity to the observed wafer mix. A process shift on a new tool could change the result. [Wafer sensitivity](results/paired-sensitivity.csv) · [Paired errors](results/paired-errors.csv)
 
@@ -52,7 +52,7 @@ The PHM Society released sensor and metrology data for the 2016 competition. Thi
 
 ## Companion study
 
-[Can equal copper density predict equal CMP topography?](https://github.com/michaellotwin-eng/copper-damascene-cmp) follows two 50% copper layouts through a matched polish. It uses published dishing and oxide erosion measurements from Park et al. (1998), independently of the wafer removal-rate data above.
+[Line Geometry in Copper CMP](https://github.com/michaellotwin-eng/copper-damascene-cmp) follows two 50% copper layouts through a matched polish. It uses published dishing and oxide erosion measurements from Park et al. (1998), independently of the wafer removal-rate data above.
 
 ## License
 
