@@ -52,7 +52,7 @@ The PHM Society released sensor and metrology data for the 2016 competition. Thi
 
 ## Companion study
 
-[Can equal copper density predict equal CMP topography?](copper-damascene/) follows two 50% copper layouts through a matched polish. It uses published dishing and oxide erosion measurements from Park et al. (1998), independently of the wafer removal-rate data above.
+[Can equal copper density predict equal CMP topography?](https://github.com/michaellotwin-eng/copper-damascene-cmp) follows two 50% copper layouts through a matched polish. It uses published dishing and oxide erosion measurements from Park et al. (1998), independently of the wafer removal-rate data above.
 
 ## License
 
