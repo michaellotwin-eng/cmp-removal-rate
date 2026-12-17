@@ -1,20 +1,32 @@
 # Predicting wafer removal rate from CMP tool signals
 
+**[Read the full paper (PDF)](paper.pdf)** · [Extended report](CMP-White-Paper.pdf) · [Editable report](CMP-White-Paper.docx) · [Analysis notebook](reproduce.ipynb) · [Data dictionary](dictionary.md)
+
+## Introduction
+
+Chemical mechanical planarization (CMP) removes material with a rotating pad and a reactive slurry. The tool records its operating conditions during the run. Thickness measurements become available later. An early estimate of removal rate could help engineers decide which runs merit prompt review.
+
 Tool traces recorded during polishing were evaluated as estimates of average material removal rate before thickness metrology becomes available. This study follows 1,981 wafer-stage runs from the PHM Society's 2016 chemical-mechanical planarization challenge. It reconstructs the active portions of each trace, evaluates removal-rate estimates on later wafers, and investigates a held-out prediction error by comparing its signals with those of similar runs.
 
-Read the formal paper in [Word](CMP-White-Paper.docx) or [PDF](CMP-White-Paper.pdf), open the [analysis notebook](reproduce.ipynb), or inspect the [data dictionary](dictionary.md).
+## Methodology
+
+Each removal-rate label describes one wafer and one polishing stage. A given wafer-stage can pass through several chambers and its readings can span files. The 185 trace files contain 672,744 timestamped rows from 1,699 wafers. Every one of the 1,981 measured removal rates has a matching trace. Grouping by wafer-stage across files preserves those relationships. [Join audit](results/join-audit.csv)
+
+The analysis set aside 278 runs for validation after 1,376 training runs and reserved 303 later runs for testing. Twelve wafers spanning time boundaries were excluded. Candidate models were compared by validation mean absolute error against a historical median for each polishing stage.
+
+## Results
 
 The selected model takes the median removal rate of the nine most similar same-stage training runs using pressure, rotation, flow and active duration. Across 303 later wafer-stage runs, mean absolute error falls from **33.43** for the stage-median benchmark to **19.28**. One wafer with a measured rate of 4,326.15 accounts for 71.5% of total absolute test error. A second label (158.77) also exceeds the training 99th percentile. Among the other 301 test runs, mean absolute error is **5.50**, compared with **19.26** for the benchmark. Both labels are included in the primary comparison. [Model scores](results/model-scores.csv) · [Held-out subgroups](results/heldout-subgroups.csv)
 
-## Sensitivity to a single extreme observation
+## Discussion
 
 The extreme label dominates total error, yet the **advantage over the benchmark persists**. The selected model was closer on 190 of 303 test runs. Its mean absolute error advantage was 14.15 rate units. Removing each of the 255 test wafers in turn, including all its stages, gave gains from 13.95 to 14.41. In 10,000 paired bootstrap draws of whole test wafers, the middle 95% of gains spanned 10.96 to 17.58 units. These checks hold the fitted models fixed and describe sensitivity to the observed wafer mix. A process shift on a new tool could change the result. [Wafer sensitivity](results/paired-sensitivity.csv) · [Paired errors](results/paired-errors.csv)
 
 The trace itself can flag runs for review before the label arrives. The active-state rule found no usable polishing time on 35 of 303 test runs. The remaining 268 had an MAE of 5.77 versus 12.52 for the benchmark. Keep all runs in the primary score, and check the sensor coverage and recipe for flagged runs before relying on their estimates. The high-label subgroup above requires metrology and can only be identified retrospectively.
 
-## Definition of a measurement
+## Conclusion
 
-Each removal-rate label describes one wafer and one polishing stage. A given wafer-stage can pass through several chambers and its readings can span files. The 185 trace files contain 672,744 timestamped rows from 1,699 wafers. Every one of the 1,981 measured removal rates has a matching trace. Grouping by wafer-stage across files preserves those relationships. [Join audit](results/join-audit.csv)
+The nine-neighbor estimate improved on the stage median across the tested wafer mix. The large remaining errors and incomplete sensor coverage justify retaining direct thickness measurements and checking suspect traces before using an estimate.
 
 The organizers scaled the sensor fields for confidentiality. The analysis retains the released scales and interprets pressure, rotation, slurry flow and usage counters as process signals. The study measures how those signals predict the reported rate. Actual contact pressure, substrate identity and cause of tool wear would require separate evidence. [Official challenge bulletin](https://phmsociety.org/wp-content/uploads/2016/05/PHM16DataChallengeCFP.pdf)
 
@@ -57,5 +69,3 @@ The PHM Society released sensor and metrology data for the 2016 competition. Thi
 ## License
 
 The original analysis software and accompanying documentation are available under the [MIT License](LICENSE). The PHM Society challenge data and third-party materials retain their respective source terms.
-
-<!-- Summary of CMP removal-rate prediction and held-out evaluation. -->
